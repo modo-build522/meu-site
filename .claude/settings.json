@@ -7,6 +7,10 @@
       "Bash(git diff:*)",
       "Bash(git log)",
       "Bash(git log:*)"
+    ],
+    "deny": [
+      "Bash(rm)",
+      "Bash(rm:*)"
     ]
   }
 }
