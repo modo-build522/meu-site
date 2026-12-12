@@ -8,6 +8,18 @@
 <body>
   <h1>Meus hábitos</h1>
   <p>Bem-vindo! Aqui você encontra a minha lista de hábitos.</p>
-  <button>Começar</button>
+  <ul id="lista">
+    <li>Beber água</li>
+    <li>Caminhar 20 minutos</li>
+  </ul>
+  <input id="novo" placeholder="Novo hábito">
+  <button id="adicionar">Adicionar hábito</button>
+  <script>
+    document.getElementById('adicionar').onclick = function () {
+      var item = document.createElement('li');
+      item.textContent = document.getElementById('novo').value;
+      document.getElementById('lista').appendChild(item);
+    };
+  </script>
 </body>
 </html>
