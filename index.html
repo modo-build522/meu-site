@@ -9,6 +9,10 @@
       background-color: green;
       color: white;
     }
+    #data-hoje {
+      color: gray;
+      margin-top: -10px;
+    }
     #lista li {
       cursor: pointer;
     }
@@ -20,6 +24,7 @@
 </head>
 <body>
   <h1>Meus hábitos</h1>
+  <p id="data-hoje"></p>
   <p>Bem-vindo! Aqui você encontra a minha lista de hábitos.</p>
   <p id="contador"></p>
   <ul id="lista">
@@ -83,6 +88,15 @@
       }
     };
 
+    // Mostra a data de hoje sem o ano, ex.: "sábado, 12 de dezembro".
+    function mostrarDataDeHoje() {
+      document.getElementById('data-hoje').textContent =
+        new Date().toLocaleDateString('pt-BR', {
+          weekday: 'long', day: 'numeric', month: 'long'
+        });
+    }
+
+    mostrarDataDeHoje();
     atualizarContador();
   </script>
 </body>
