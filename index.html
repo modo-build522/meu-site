@@ -9,11 +9,19 @@
       background-color: green;
       color: white;
     }
+    #lista li {
+      cursor: pointer;
+    }
+    #lista li.concluido {
+      text-decoration: line-through;
+      color: gray;
+    }
   </style>
 </head>
 <body>
   <h1>Meus hábitos</h1>
   <p>Bem-vindo! Aqui você encontra a minha lista de hábitos.</p>
+  <p id="contador"></p>
   <ul id="lista">
     <li>Beber água</li>
     <li>Caminhar 20 minutos</li>
@@ -24,13 +32,46 @@
     <p>Feito com Claude Code.</p>
   </footer>
   <script>
-    document.getElementById('adicionar').onclick = function () {
-      var texto = document.getElementById('novo').value.trim();
+    var lista = document.getElementById('lista');
+
+    function atualizarContador() {
+      var total = lista.querySelectorAll('li').length;
+      var concluidos = lista.querySelectorAll('li.concluido').length;
+      document.getElementById('contador').textContent =
+        concluidos + ' de ' + total + ' hábitos concluídos';
+    }
+
+    // Um clique em qualquer hábito (inclusive os novos) risca ou desrisca.
+    lista.onclick = function (evento) {
+      if (evento.target.tagName === 'LI') {
+        evento.target.classList.toggle('concluido');
+        atualizarContador();
+      }
+    };
+
+    var campo = document.getElementById('novo');
+
+    function adicionarHabito() {
+      var texto = campo.value.trim();
       if (texto === '') return;
       var item = document.createElement('li');
       item.textContent = texto;
-      document.getElementById('lista').appendChild(item);
+      lista.appendChild(item);
+      atualizarContador();
+      campo.value = '';
+      campo.focus();
+    }
+
+    document.getElementById('adicionar').onclick = adicionarHabito;
+
+    // Apertar Enter no campo também adiciona o hábito.
+    campo.onkeydown = function (evento) {
+      if (evento.key === 'Enter') {
+        adicionarHabito();
+      }
     };
+
+    atualizarContador();
   </script>
 </body>
 </html>
