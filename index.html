@@ -16,8 +16,10 @@
   <button id="adicionar">Adicionar hábito</button>
   <script>
     document.getElementById('adicionar').onclick = function () {
+      var texto = document.getElementById('novo').value.trim();
+      if (texto === '') return;
       var item = document.createElement('li');
-      item.textContent = document.getElementById('novo').value;
+      item.textContent = texto;
       document.getElementById('lista').appendChild(item);
     };
   </script>
