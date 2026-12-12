@@ -28,6 +28,7 @@
   </ul>
   <input id="novo" placeholder="Novo hábito">
   <button id="adicionar">Adicionar hábito</button>
+  <button id="limpar">Limpar concluídos</button>
   <footer>
     <p>Feito com Claude Code.</p>
   </footer>
@@ -39,7 +40,18 @@
       var concluidos = lista.querySelectorAll('li.concluido').length;
       document.getElementById('contador').textContent =
         concluidos + ' de ' + total + ' hábitos concluídos';
+      // Sem hábitos concluídos, não há o que limpar.
+      document.getElementById('limpar').disabled = concluidos === 0;
     }
+
+    // Remove da lista todos os hábitos riscados.
+    document.getElementById('limpar').onclick = function () {
+      var concluidos = lista.querySelectorAll('li.concluido');
+      for (var i = 0; i < concluidos.length; i++) {
+        concluidos[i].remove();
+      }
+      atualizarContador();
+    };
 
     // Um clique em qualquer hábito (inclusive os novos) risca ou desrisca.
     lista.onclick = function (evento) {
