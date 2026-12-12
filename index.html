@@ -50,6 +50,41 @@
         concluidos + ' de ' + total + ' hábitos concluídos';
       // Sem hábitos concluídos, não há o que limpar.
       document.getElementById('limpar').disabled = concluidos === 0;
+      // Toda mudança na lista passa por aqui, então salvamos junto.
+      salvarHabitos();
+    }
+
+    // Guarda a lista no navegador para ela sobreviver ao recarregar.
+    function salvarHabitos() {
+      var itens = lista.querySelectorAll('li');
+      var habitos = [];
+      for (var i = 0; i < itens.length; i++) {
+        habitos.push({
+          texto: itens[i].textContent,
+          concluido: itens[i].classList.contains('concluido')
+        });
+      }
+      localStorage.setItem('habitos', JSON.stringify(habitos));
+    }
+
+    // Recria a lista salva. Sem nada salvo, ficam os hábitos de exemplo.
+    function carregarHabitos() {
+      var salvo = localStorage.getItem('habitos');
+      if (salvo === null) return;
+      var habitos;
+      try {
+        habitos = JSON.parse(salvo);
+      } catch (erro) {
+        return; // dado corrompido: mantém a lista padrão
+      }
+      if (!Array.isArray(habitos)) return;
+      lista.innerHTML = '';
+      for (var i = 0; i < habitos.length; i++) {
+        var item = document.createElement('li');
+        item.textContent = habitos[i].texto;
+        if (habitos[i].concluido) item.classList.add('concluido');
+        lista.appendChild(item);
+      }
     }
 
     // Remove da lista todos os hábitos riscados.
@@ -100,6 +135,7 @@
     }
 
     mostrarDataDeHoje();
+    carregarHabitos();
     atualizarContador();
   </script>
 </body>
